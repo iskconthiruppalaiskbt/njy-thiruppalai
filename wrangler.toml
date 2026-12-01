@@ -17,3 +17,6 @@ migrations_dir = "schema"
 [vars]
 APP_TZ = "Asia/Kolkata"
 OVERDUE_DAYS = "7"
+# Director whose WhatsApp gets top-up requests and "Contact Director"
+# messages (username of an active hk_leader with a phone).
+DIRECTOR_CONTACT = "bgd"

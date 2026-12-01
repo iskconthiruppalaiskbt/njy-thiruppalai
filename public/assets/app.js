@@ -5794,7 +5794,7 @@ function openCredShareModal({ user, plaintext_password, kind }) {
   const showHkNudge = !isLeader && ME.role !== "hk_leader";
   if (showHkNudge) {
     const hkMsg = [
-      `Hare Krsna Prabhu,`,
+      `Hare Krsna 🙏`,
       ``,
       `I have added a new coordinator: ${displayName}.`,
       `Please assign chanters from the Unassigned Pool to their roll.`,
