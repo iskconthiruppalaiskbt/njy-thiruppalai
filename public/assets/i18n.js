@@ -180,6 +180,7 @@ const DICT = {
 
     // Profile / leader link
     "hd.your_leader": "Your NJY Leader",
+    "lb.leader_of": "Leader: {name}",
     "msg.no_leader": "No leader assigned yet. Ask Director to link you.",
 
     // Team / HK merged
@@ -1397,6 +1398,7 @@ const DICT = {
 
     // Profile / leader link
     "hd.your_leader": "உங்கள் NJY தலைவர்",
+    "lb.leader_of": "தலைவர்: {name}",
     "msg.no_leader": "இன்னும் தலைவர் ஒதுக்கப்படவில்லை. நிர்வாகியிடம் இணைக்கச் சொல்லவும்.",
 
     // Team / HK merged

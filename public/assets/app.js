@@ -705,7 +705,7 @@ async function refreshLbSide() {
         top3s.forEach((r, i) => {
           inner.append(el("span", { class: "lb-strip-slot" + (r.user_id === ME.id ? " me" : "") },
             el("span", {}, medalsS[i]),
-            el("span", { class: "nm", title: r.name }, r.name),
+            el("span", { class: "nm", title: r.leader ? `${r.name} · ${t("lb.leader_of").replace("{name}", r.leader)}` : r.name }, r.name),
             el("span", { class: "pt" }, String(r.pts)),
           ));
         });
@@ -740,7 +740,8 @@ async function refreshLbSide() {
     top3.forEach((r, i) => {
       container.append(el("div", { class: "lb-row" + (r.user_id === ME.id ? " me" : "") },
         el("span", {}, medals[i]),
-        el("span", { class: "name", title: r.name }, r.name),
+        el("span", { class: "name", title: r.name }, r.name,
+          r.leader ? el("small", { class: "lb-row-leader" }, r.leader) : null),
         el("span", { class: "pts" }, String(r.pts)),
       ));
     });
@@ -6511,6 +6512,9 @@ async function renderLeaderboard(kind, rest) {
       const li = el("li", {},
         el("div", { style: "flex:1;min-width:0" },
           el("strong", {}, `${label}  ${r.name}`),
+          !isLeadersBoard && r.leader
+            ? el("div", { class: "lb-leader" }, t("lb.leader_of").replace("{name}", r.leader))
+            : null,
           el("div", { class: "hint", style: "margin-top:.15rem" }, breakdownText || "-"),
           bucketBlock,
         ),

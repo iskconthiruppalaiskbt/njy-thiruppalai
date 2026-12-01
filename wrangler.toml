@@ -20,3 +20,5 @@ OVERDUE_DAYS = "7"
 # Director whose WhatsApp gets top-up requests and "Contact Director"
 # messages (username of an active hk_leader with a phone).
 DIRECTOR_CONTACT = "bgd"
+# Who actually reads those messages (shown as "<label> (for <Director>)").
+DIRECTOR_CONTACT_LABEL = "Preethy Mathaji"

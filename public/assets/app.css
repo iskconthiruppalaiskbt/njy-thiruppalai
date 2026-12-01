@@ -1424,3 +1424,8 @@ a[download]:hover {
   .rank-title { break-after: avoid; }
   .report-full > summary { display: none; }
 }
+
+/* Leader's name under a coord on the leaderboards. */
+.lb-leader { font-size: .8rem; color: var(--ink-2); margin-top: .1rem; }
+.lb-side .lb-row .lb-row-leader { display: block; font-size: .68rem; color: var(--muted); font-weight: 400;
+  overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
