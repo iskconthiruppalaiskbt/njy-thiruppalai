@@ -3693,7 +3693,7 @@ async function printWithPhotos() {
 }
 function personAvatar(id, name) {
   if (PHOTO_IDS.has(String(id))) {
-    return el("img", { class: "avatar", src: `/assets/people/${id}.jpg`, alt: name || "", loading: "lazy", decoding: "async", width: 48, height: 48 });
+    return el("img", { class: "avatar", src: `/assets/people/${id}.jpg`, alt: name || "", loading: "lazy", decoding: "async", width: 64, height: 64 });
   }
   const words = String(name || "").replace(/^(HG|Bhakta|Bhaktin)\s+/i, "").split(/\s+/).filter(Boolean);
   const ini = (words[0]?.[0] || "") + (words[1]?.[0] || "");
