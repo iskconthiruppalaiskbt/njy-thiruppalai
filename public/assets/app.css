@@ -1400,10 +1400,12 @@ a[download]:hover {
 .rank-summary p { font-size: 1.05rem; margin: .35rem 0; }
 .rank-title { margin-top: 1.75rem !important; }
 .rank-list { display: grid; gap: .5rem; }
-.rank-card { display: grid; grid-template-columns: auto 1fr auto; gap: .75rem; align-items: center; background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius); padding: .7rem .9rem; }
+.rank-card { display: grid; grid-template-columns: auto auto 1fr auto; gap: .75rem; align-items: center; background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius); padding: .7rem .9rem; }
 .rank-card.zero { background: var(--surface-sunk); }
 .rank-no { font-family: var(--font-mono); font-size: 1.1rem; color: var(--muted); min-width: 2.2rem; }
 .rank-name { font-weight: 600; font-size: 1.05rem; }
+.avatar { width: 48px; height: 48px; border-radius: 50%; object-fit: cover; background: var(--surface-sunk); border: 1px solid var(--line); flex: none; }
+.avatar-ini { display: inline-flex; align-items: center; justify-content: center; font-weight: 600; font-size: .95rem; color: var(--muted); }
 .rank-sub { color: var(--muted); font-size: .85rem; }
 .rank-facts { margin: .3rem 0 0; padding: 0; list-style: none; display: flex; flex-wrap: wrap; gap: .15rem .9rem; font-size: .9rem; }
 .rank-pts { text-align: right; }
@@ -1413,14 +1415,15 @@ a[download]:hover {
 .report-full { margin-top: 2rem; }
 .report-full > summary { font-weight: 600; cursor: pointer; padding: .5rem 0; }
 @media (max-width: 520px) {
-  .rank-card { grid-template-columns: auto 1fr; }
-  .rank-pts { grid-column: 2; text-align: left; }
+  .rank-card { grid-template-columns: auto auto 1fr; }
+  .rank-pts { grid-column: 3; text-align: left; }
   .rank-pts b { display: inline; margin-right: .3rem; }
 }
 @media print {
   .topbar, .nav, .lb-side, .lb-strip, .help-banner, .report-controls, .report-actions, .report-sort { display: none !important; }
   .report-table-wrap { overflow: visible; }
   .rank-card { break-inside: avoid; }
+  .avatar { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
   .rank-title { break-after: avoid; }
   .report-full > summary { display: none; }
 }
