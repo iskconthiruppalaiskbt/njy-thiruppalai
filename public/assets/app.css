@@ -1411,7 +1411,11 @@ a[download]:hover {
 .rank-pts { text-align: right; }
 .rank-pts b { display: block; font-family: var(--font-mono); font-size: 1.3rem; color: var(--peacock-deep); }
 .rank-pts span { font-size: .75rem; color: var(--muted); }
-.rank-idle { padding-left: 1.1rem; line-height: 1.6; }
+.rank-idle { padding-left: 0; list-style: none; line-height: 1.4; }
+.rank-idle > li { margin: .9rem 0; }
+.idle-people { display: flex; flex-wrap: wrap; gap: .45rem .9rem; margin-top: .4rem; }
+.idle-person { display: inline-flex; align-items: center; gap: .4rem; font-size: .92rem; }
+.idle-person .avatar { width: 36px; height: 36px; font-size: .75rem; }
 .report-full { margin-top: 2rem; }
 .report-full > summary { font-weight: 600; cursor: pointer; padding: .5rem 0; }
 @media (max-width: 520px) {

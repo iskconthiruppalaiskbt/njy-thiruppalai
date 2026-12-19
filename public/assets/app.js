@@ -3283,7 +3283,7 @@ function dailyReportView(r) {
   const csvBtn = el("button", { class: "btn", type: "button" }, t("report.download_csv"));
   csvBtn.addEventListener("click", () => downloadCsvText(`njy-daily-report-${r.date}.csv`, dailyReportCsv(r, reportRows(r, state()))));
   const printBtn = el("button", { class: "btn", type: "button" }, t("report.print"));
-  printBtn.addEventListener("click", () => window.print());
+  printBtn.addEventListener("click", printWithPhotos);
 
   const wrap = el("div", { class: "report" },
     el("p", { class: "hint" },
@@ -3347,7 +3347,7 @@ function rangeReportView(r) {
   const csvBtn = el("button", { class: "btn", type: "button" }, t("report.download_csv"));
   csvBtn.addEventListener("click", () => downloadCsvText(`njy-report-${r.from}-to-${r.to}.csv`, rangeReportCsv(r, reportRows(r, state()))));
   const printBtn = el("button", { class: "btn", type: "button" }, t("report.print"));
-  printBtn.addEventListener("click", () => window.print());
+  printBtn.addEventListener("click", printWithPhotos);
 
   const wrap = el("div", { class: "report" },
     el("p", { class: "hint" },
@@ -3397,6 +3397,7 @@ function periodPts(r, x) {
 // PHOTO_IDS:BEGIN
 const PHOTO_IDS = new Set([
   "0011b084-019c-45fb-9546-9a8a896c2a24",
+  "00e6e8c9-96d7-4ab7-be7c-b11e8911c11a",
   "00f51ccd-f9c2-49eb-816d-5826514af132",
   "01309e58-dde9-494c-b39c-4dad7c3c2f96",
   "013fa52e-f801-4af7-8d7c-ed7068e5b81f",
@@ -3646,6 +3647,7 @@ const PHOTO_IDS = new Set([
   "d7cc6d54-1b58-4bf7-8edb-8c4163a94c9e",
   "d86cde67-3d18-41cf-838a-716827643284",
   "d8a0c12c-24a7-4ce0-9f5e-6fa33ae1db51",
+  "d958e1b3-d621-4ff3-b167-fcbfe9dcbd99",
   "d9943bf3-705d-45dc-ab48-e948209d82db",
   "dc33f417-4dbc-4794-a287-ee1c3f6f5a5f",
   "dc7277ab-4b4a-4c2d-a290-eb3c1bf7e377",
@@ -3680,6 +3682,15 @@ const PHOTO_IDS = new Set([
   "ff5e22c3-ee9f-426e-bf6f-aeb9d273657e",
 ]);
 // PHOTO_IDS:END
+// Photos are lazy-loaded, so ones not yet scrolled to would print blank.
+// Load them all first (max ~4 s), then open the print dialog.
+async function printWithPhotos() {
+  const imgs = [...document.querySelectorAll("img.avatar")];
+  imgs.forEach(i => { i.loading = "eager"; });
+  const wait = Promise.all(imgs.map(i => i.complete ? null : new Promise(r => { i.onload = i.onerror = r; })));
+  await Promise.race([wait, new Promise(r => setTimeout(r, 4000))]);
+  window.print();
+}
 function personAvatar(id, name) {
   if (PHOTO_IDS.has(String(id))) {
     return el("img", { class: "avatar", src: `/assets/people/${id}.jpg`, alt: name || "", loading: "lazy", decoding: "async", width: 48, height: 48 });
@@ -3749,11 +3760,13 @@ function rankingSections(r) {
   for (const c of idle) {
     const k = c.leader_name || t("report.no_leader");
     if (!idleBy.has(k)) idleBy.set(k, []);
-    idleBy.get(k).push(c.name);
+    idleBy.get(k).push(c);
   }
   const idleRows = [...idleBy.entries()].sort((a, b) => b[1].length - a[1].length || a[0].localeCompare(b[0]))
-    .map(([leader, names]) => el("li", {},
-      el("b", {}, `${leader} (${names.length}): `), names.sort((a, b) => a.localeCompare(b)).join(", ")));
+    .map(([leader, list]) => el("li", {},
+      el("b", {}, `${leader} (${list.length})`),
+      el("div", { class: "idle-people" }, ...list.sort((a, b) => a.name.localeCompare(b.name))
+        .map(c => el("span", { class: "idle-person" }, personAvatar(c.user_id, c.name), c.name)))));
 
   return [
     el("details", { class: "rank-explain", open: true },
